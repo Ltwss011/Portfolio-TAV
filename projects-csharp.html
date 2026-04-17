@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>C# / .NET — Alexander</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;700&family=Manrope:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<nav>
+  <a href="index.html" class="logo">alex<span>.</span>dev</a>
+  <button class="menu-toggle" id="menuToggle" aria-label="Меню">☰</button>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="index.html#about">обо мне</a></li>
+    <li><a href="index.html#skills">стек</a></li>
+    <li><a href="index.html#projects">проекты</a></li>
+    <li><a href="index.html#experience">опыт</a></li>
+    <li><a href="index.html#contact">контакты</a></li>
+  </ul>
+</nav>
+
+<section>
+  <a href="index.html#projects" class="back-link">все категории</a>
+  <div class="section-head">
+    <span class="section-num">06 //</span>
+    <h1>🔷 C# <span class="accent">/</span> .NET</h1>
+  </div>
+  <p class="page-intro">Десктоп-приложения, внутренние инструменты, REST API и игровые прототипы. WPF, Avalonia, ASP.NET Core и Unity для геймдева.</p>
+
+  <div class="project-list">
+    <article class="project-detail">
+      <div class="project-number">[01]</div>
+      <div class="project-main">
+        <div class="project-category">// desktop</div>
+        <h3>Приложение учёта склада</h3>
+        <p>Десктоп-программа для малого склада: приход/расход, инвентаризация, печать накладных. Локальная БД, бэкапы, горячие клавиши под быструю работу.</p>
+        <div class="project-tags">
+          <span class="tech-tag">C#</span>
+          <span class="tech-tag">WPF</span>
+          <span class="tech-tag">SQLite</span>
+          <span class="tech-tag">MVVM</span>
+        </div>
+      </div>
+      <div class="project-meta">
+        <div class="meta-row"><span>Тип</span><span>Desktop-приложение</span></div>
+        <div class="meta-row"><span>Год</span><span>2024</span></div>
+        <div class="meta-row"><span>Срок</span><span>7 недель</span></div>
+        <div class="meta-row"><span>Статус</span><span>✓ Внедрён</span></div>
+      </div>
+    </article>
+    <article class="project-detail">
+      <div class="project-number">[02]</div>
+      <div class="project-main">
+        <div class="project-category">// api</div>
+        <h3>REST API корпоративного портала</h3>
+        <p>Бэкенд внутреннего портала для компании на 200+ сотрудников: кадры, документы, заявки. JWT, роли, аудит, интеграция с Active Directory.</p>
+        <div class="project-tags">
+          <span class="tech-tag">.NET 8</span>
+          <span class="tech-tag">ASP.NET Core</span>
+          <span class="tech-tag">EF Core</span>
+          <span class="tech-tag">PostgreSQL</span>
+        </div>
+      </div>
+      <div class="project-meta">
+        <div class="meta-row"><span>Тип</span><span>REST API</span></div>
+        <div class="meta-row"><span>Год</span><span>2025</span></div>
+        <div class="meta-row"><span>Срок</span><span>10 недель</span></div>
+        <div class="meta-row"><span>Статус</span><span>✓ В проде</span></div>
+      </div>
+    </article>
+    <article class="project-detail">
+      <div class="project-number">[03]</div>
+      <div class="project-main">
+        <div class="project-category">// game</div>
+        <h3>Инди-игра в жанре roguelike</h3>
+        <p>2D-roguelike на Unity: процедурная генерация подземелий, боевая система, инвентарь, 4 класса персонажей. Демо доступно в Steam.</p>
+        <div class="project-tags">
+          <span class="tech-tag">C#</span>
+          <span class="tech-tag">Unity</span>
+          <span class="tech-tag">Aseprite</span>
+        </div>
+      </div>
+      <div class="project-meta">
+        <div class="meta-row"><span>Тип</span><span>Инди-игра</span></div>
+        <div class="meta-row"><span>Год</span><span>2025</span></div>
+        <div class="meta-row"><span>Срок</span><span>20 недель</span></div>
+        <div class="meta-row"><span>Статус</span><span>✓ Релиз</span></div>
+      </div>
+    </article>
+    <article class="project-detail">
+      <div class="project-number">[04]</div>
+      <div class="project-main">
+        <div class="project-category">// tool</div>
+        <h3>Кросс-платформенный редактор конфигов</h3>
+        <p>Визуальный редактор YAML/JSON конфигов для DevOps. Подсветка, валидация по схеме, сравнение версий. Работает на Windows, macOS, Linux.</p>
+        <div class="project-tags">
+          <span class="tech-tag">C#</span>
+          <span class="tech-tag">Avalonia</span>
+          <span class="tech-tag">ReactiveUI</span>
+        </div>
+      </div>
+      <div class="project-meta">
+        <div class="meta-row"><span>Тип</span><span>Dev-инструмент</span></div>
+        <div class="meta-row"><span>Год</span><span>2025</span></div>
+        <div class="meta-row"><span>Срок</span><span>6 недель</span></div>
+        <div class="meta-row"><span>Статус</span><span>✓ Готов</span></div>
+      </div>
+    </article>
+    <article class="project-detail">
+      <div class="project-number">[05]</div>
+      <div class="project-main">
+        <div class="project-category">// service</div>
+        <h3>Windows-сервис синхронизации</h3>
+        <p>Фоновый сервис: синхронизация папок с файл-сервером, разрешение конфликтов, подробные логи, панель управления в трее.</p>
+        <div class="project-tags">
+          <span class="tech-tag">C#</span>
+          <span class="tech-tag">.NET</span>
+          <span class="tech-tag">Worker Service</span>
+        </div>
+      </div>
+      <div class="project-meta">
+        <div class="meta-row"><span>Тип</span><span>Windows Service</span></div>
+        <div class="meta-row"><span>Год</span><span>2026</span></div>
+        <div class="meta-row"><span>Срок</span><span>4 недели</span></div>
+        <div class="meta-row"><span>Статус</span><span>✓ Внедрён</span></div>
+      </div>
+    </article>
+  </div>
+
+  <div class="page-cta">
+    <h3>нужно что-то похожее?</h3>
+    <p>Разберу задачу, предложу стек и сроки. Работаю под ключ, без посредников.</p>
+    <a href="https://t.me/alexander" class="btn primary" target="_blank" rel="noopener">Написать в Telegram →</a>
+  </div>
+</section>
+
+<footer>
+  <p>© 2026 Alexander — Разработчик. Все права защищены.</p>
+  <p>Реальные проекты. Названия клиентов не указаны по соглашению.</p>
+</footer>
+
+<script>
+  const toggle = document.getElementById('menuToggle');
+  const nav = document.getElementById('navLinks');
+  toggle.addEventListener('click', () => nav.classList.toggle('open'));
+  nav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => nav.classList.remove('open')));
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.project-detail').forEach(s => {
+    s.classList.add('reveal');
+    observer.observe(s);
+  });
+</script>
+
+</body>
+</html>

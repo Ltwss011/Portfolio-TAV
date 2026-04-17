@@ -1,0 +1,842 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Alexander — Разработчик</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;700&family=Manrope:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0a0a;
+    --bg-2: #111111;
+    --bg-3: #161616;
+    --border: #222222;
+    --border-2: #2a2a2a;
+    --text: #ededed;
+    --text-dim: #8a8a8a;
+    --text-mute: #555555;
+    --accent: #d4ff3a;
+    --accent-2: #7cffcb;
+    --font-sans: 'Manrope', system-ui, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-sans);
+    font-weight: 400;
+    line-height: 1.6;
+    overflow-x: hidden;
+    background-image:
+      radial-gradient(circle at 20% 10%, rgba(212, 255, 58, 0.04), transparent 40%),
+      radial-gradient(circle at 80% 80%, rgba(124, 255, 203, 0.03), transparent 40%);
+  }
+
+  /* Грид фон */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(255,255,255,0.015) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.015) 1px, transparent 1px);
+    background-size: 60px 60px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  ::selection { background: var(--accent); color: var(--bg); }
+
+  a { color: inherit; text-decoration: none; }
+
+  /* ====== NAV ====== */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    padding: 20px 40px;
+    background: rgba(10, 10, 10, 0.7);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .logo {
+    font-family: var(--font-mono);
+    font-size: 14px;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+  }
+  .logo span { color: var(--accent); }
+  .nav-links {
+    display: flex;
+    gap: 32px;
+    list-style: none;
+  }
+  .nav-links a {
+    font-family: var(--font-mono);
+    font-size: 13px;
+    color: var(--text-dim);
+    transition: color 0.3s;
+    position: relative;
+  }
+  .nav-links a::before {
+    content: '//';
+    color: var(--text-mute);
+    margin-right: 6px;
+  }
+  .nav-links a:hover { color: var(--text); }
+
+  .menu-toggle { display: none; background: none; border: none; color: var(--text); cursor: pointer; font-size: 22px; }
+
+  /* ====== HERO ====== */
+  section {
+    position: relative;
+    z-index: 1;
+    padding: 120px 40px;
+    max-width: 1280px;
+    margin: 0 auto;
+  }
+  #hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding-top: 160px;
+    padding-bottom: 80px;
+  }
+
+  .tag {
+    font-family: var(--font-mono);
+    font-size: 13px;
+    color: var(--accent);
+    margin-bottom: 32px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .tag::before {
+    content: '';
+    width: 24px;
+    height: 1px;
+    background: var(--accent);
+  }
+
+  h1 {
+    font-family: var(--font-sans);
+    font-weight: 800;
+    font-size: clamp(60px, 10vw, 150px);
+    line-height: 0.9;
+    letter-spacing: -0.04em;
+    margin-bottom: 40px;
+  }
+  h1 .outline {
+    -webkit-text-stroke: 1px var(--text);
+    color: transparent;
+    font-style: italic;
+    font-weight: 300;
+  }
+  h1 .dot { color: var(--accent); }
+
+  .hero-sub {
+    font-family: var(--font-mono);
+    font-size: 15px;
+    color: var(--text-dim);
+    max-width: 560px;
+    margin-bottom: 48px;
+    line-height: 1.7;
+  }
+  .hero-sub strong { color: var(--text); font-weight: 500; }
+
+  .hero-cta {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-bottom: 80px;
+  }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 16px 28px;
+    border: 1px solid var(--border-2);
+    font-family: var(--font-mono);
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    transition: all 0.3s ease;
+    cursor: pointer;
+    background: transparent;
+    color: var(--text);
+  }
+  .btn:hover {
+    background: var(--text);
+    color: var(--bg);
+    border-color: var(--text);
+  }
+  .btn.primary {
+    background: var(--accent);
+    color: var(--bg);
+    border-color: var(--accent);
+  }
+  .btn.primary:hover {
+    background: transparent;
+    color: var(--accent);
+  }
+
+  .hero-meta {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0;
+    border-top: 1px solid var(--border);
+    padding-top: 32px;
+  }
+  .meta-item {
+    padding-right: 24px;
+  }
+  .meta-item + .meta-item {
+    border-left: 1px solid var(--border);
+    padding-left: 24px;
+  }
+  .meta-label {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--text-mute);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-bottom: 8px;
+  }
+  .meta-value {
+    font-size: 24px;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+  }
+
+  /* ====== SECTION HEADER ====== */
+  .section-head {
+    display: flex;
+    align-items: baseline;
+    gap: 24px;
+    margin-bottom: 80px;
+    padding-bottom: 24px;
+    border-bottom: 1px solid var(--border);
+  }
+  .section-num {
+    font-family: var(--font-mono);
+    font-size: 14px;
+    color: var(--accent);
+  }
+  h2 {
+    font-size: clamp(40px, 6vw, 72px);
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    line-height: 1;
+  }
+  h2 .accent { color: var(--accent); }
+
+  /* ====== ABOUT ====== */
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: start;
+  }
+  .about-grid p {
+    font-size: 18px;
+    color: var(--text-dim);
+    margin-bottom: 24px;
+    line-height: 1.7;
+  }
+  .about-grid p strong {
+    color: var(--text);
+    font-weight: 500;
+  }
+  .about-card {
+    background: var(--bg-2);
+    border: 1px solid var(--border);
+    padding: 32px;
+  }
+  .about-card h3 {
+    font-family: var(--font-mono);
+    font-size: 13px;
+    color: var(--accent);
+    margin-bottom: 24px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+  .about-card ul {
+    list-style: none;
+  }
+  .about-card li {
+    display: flex;
+    justify-content: space-between;
+    padding: 14px 0;
+    border-bottom: 1px dashed var(--border-2);
+    font-family: var(--font-mono);
+    font-size: 14px;
+  }
+  .about-card li:last-child { border-bottom: none; }
+  .about-card li span:last-child { color: var(--text-dim); }
+
+  /* ====== SKILLS ====== */
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+  }
+  .skill-block {
+    border: 1px solid var(--border);
+    padding: 32px;
+    background: var(--bg-2);
+    transition: border-color 0.3s;
+  }
+  .skill-block:hover { border-color: var(--accent); }
+  .skill-block h3 {
+    font-family: var(--font-mono);
+    font-size: 14px;
+    color: var(--accent);
+    margin-bottom: 20px;
+    letter-spacing: 0.04em;
+  }
+  .skill-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .skill-tag {
+    padding: 8px 14px;
+    border: 1px solid var(--border-2);
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--text-dim);
+    transition: all 0.2s;
+  }
+  .skill-tag:hover {
+    color: var(--text);
+    border-color: var(--text);
+  }
+
+  /* ====== PROJECTS ====== */
+  .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+  }
+  .project-card {
+    border: 1px solid var(--border);
+    padding: 40px 32px;
+    background: var(--bg-2);
+    transition: all 0.3s;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    min-height: 280px;
+  }
+  .project-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%;
+    height: 2px;
+    background: var(--accent);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.4s ease;
+  }
+  .project-card:hover {
+    border-color: var(--border-2);
+    background: var(--bg-3);
+  }
+  .project-card:hover::before { transform: scaleX(1); }
+  .project-icon {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--text-mute);
+    margin-bottom: 24px;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+  }
+  .project-card h3 {
+    font-size: 26px;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    margin-bottom: 12px;
+  }
+  .project-card p {
+    color: var(--text-dim);
+    font-size: 14px;
+    line-height: 1.6;
+    margin-bottom: 20px;
+    flex: 1;
+  }
+  .project-count {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--accent);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .project-count::after {
+    content: '→';
+    transition: transform 0.3s;
+    margin-left: auto;
+  }
+  .project-card:hover .project-count::after {
+    transform: translateX(6px);
+  }
+
+  /* ====== EXPERIENCE ====== */
+  .timeline {
+    position: relative;
+    padding-left: 40px;
+  }
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 8px;
+    bottom: 8px;
+    width: 1px;
+    background: var(--border-2);
+  }
+  .timeline-item {
+    position: relative;
+    padding-bottom: 60px;
+  }
+  .timeline-item:last-child { padding-bottom: 0; }
+  .timeline-item::before {
+    content: '';
+    position: absolute;
+    left: -44px;
+    top: 8px;
+    width: 9px;
+    height: 9px;
+    border: 1px solid var(--accent);
+    background: var(--bg);
+    border-radius: 50%;
+  }
+  .timeline-year {
+    font-family: var(--font-mono);
+    font-size: 14px;
+    color: var(--accent);
+    margin-bottom: 12px;
+    letter-spacing: 0.04em;
+  }
+  .timeline-item h3 {
+    font-size: 24px;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    margin-bottom: 10px;
+  }
+  .timeline-item p {
+    color: var(--text-dim);
+    font-size: 15px;
+    max-width: 680px;
+    line-height: 1.7;
+  }
+
+  /* ====== CONTACT ====== */
+  #contact {
+    padding-top: 160px;
+    padding-bottom: 160px;
+  }
+  .contact-box {
+    border: 1px solid var(--border);
+    padding: 80px 60px;
+    text-align: center;
+    background: var(--bg-2);
+    position: relative;
+    overflow: hidden;
+  }
+  .contact-box::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(212, 255, 58, 0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(212, 255, 58, 0.04) 1px, transparent 1px);
+    background-size: 30px 30px;
+    pointer-events: none;
+  }
+  .contact-box > * { position: relative; z-index: 1; }
+  .contact-label {
+    font-family: var(--font-mono);
+    font-size: 13px;
+    color: var(--accent);
+    margin-bottom: 24px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  .contact-box h2 {
+    margin-bottom: 32px;
+  }
+  .contact-box p {
+    color: var(--text-dim);
+    font-size: 18px;
+    max-width: 560px;
+    margin: 0 auto 48px;
+  }
+
+  /* ====== FOOTER ====== */
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 40px;
+    text-align: center;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--text-mute);
+    position: relative;
+    z-index: 1;
+  }
+  footer p + p { margin-top: 8px; }
+
+  /* ====== ANIMATIONS ====== */
+  .reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+  }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  @keyframes blink {
+    0%, 50% { opacity: 1; }
+    50.01%, 100% { opacity: 0; }
+  }
+  .cursor-blink {
+    display: inline-block;
+    width: 12px;
+    height: 1em;
+    background: var(--accent);
+    vertical-align: text-bottom;
+    margin-left: 4px;
+    animation: blink 1s infinite;
+  }
+
+  /* ====== RESPONSIVE ====== */
+  @media (max-width: 900px) {
+    nav { padding: 16px 24px; }
+    .nav-links {
+      display: none;
+      position: absolute;
+      top: 100%;
+      left: 0; right: 0;
+      background: var(--bg-2);
+      border-bottom: 1px solid var(--border);
+      flex-direction: column;
+      padding: 20px 24px;
+      gap: 16px;
+    }
+    .nav-links.open { display: flex; }
+    .menu-toggle { display: block; }
+    section { padding: 80px 24px; }
+    #hero { padding-top: 140px; }
+    .hero-meta { grid-template-columns: repeat(2, 1fr); gap: 24px 0; }
+    .meta-item:nth-child(3) { border-left: none; padding-left: 0; }
+    .about-grid { grid-template-columns: 1fr; gap: 40px; }
+    .skills-grid { grid-template-columns: 1fr; }
+    .projects-grid { grid-template-columns: 1fr; }
+    .contact-box { padding: 48px 24px; }
+    .section-head { gap: 12px; flex-wrap: wrap; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="#hero" class="logo">alex<span>.</span>dev</a>
+  <button class="menu-toggle" id="menuToggle" aria-label="Меню">☰</button>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#about">обо мне</a></li>
+    <li><a href="#skills">стек</a></li>
+    <li><a href="#projects">проекты</a></li>
+    <li><a href="#experience">опыт</a></li>
+    <li><a href="#contact">контакты</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="tag">разработчик · универсал · фриланс</div>
+  <h1>
+    Александр<span class="dot">.</span><br>
+    <span class="outline">строю вещи,</span><br>
+    которые работают<span class="cursor-blink"></span>
+  </h1>
+  <p class="hero-sub">
+    Разрабатываю <strong>веб-приложения, серверные системы, мобильные приложения и Telegram-ботов</strong>.
+    Беру проекты под ключ — от идеи до деплоя. Четыре года в разработке, стек от фронтенда до системного программирования.
+  </p>
+  <div class="hero-cta">
+    <a href="#projects" class="btn primary">Смотреть проекты →</a>
+    <a href="#contact" class="btn">Написать</a>
+  </div>
+  <div class="hero-meta">
+    <div class="meta-item">
+      <div class="meta-label">Опыт</div>
+      <div class="meta-value">4 года</div>
+    </div>
+    <div class="meta-item">
+      <div class="meta-label">Языков</div>
+      <div class="meta-value">10+</div>
+    </div>
+    <div class="meta-item">
+      <div class="meta-label">Проектов</div>
+      <div class="meta-value">40+</div>
+    </div>
+    <div class="meta-item">
+      <div class="meta-label">Статус</div>
+      <div class="meta-value" style="color: var(--accent);">● открыт</div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-head">
+    <span class="section-num">01 //</span>
+    <h2>обо <span class="accent">мне</span></h2>
+  </div>
+  <div class="about-grid">
+    <div>
+      <p>
+        Я — <strong>разработчик-универсал</strong>. За 4 года прошёл путь от вёрстки лендингов до построения серверной инфраструктуры, мобильных приложений и системного кода.
+      </p>
+      <p>
+        Работаю с широким стеком: <strong>JS/TS, React, Node.js, Python, Java, Kotlin, C/C++/C#, Go, PHP</strong>. Отдельно специализируюсь на <strong>Telegram-ботах</strong> — от простых помощников до сложных систем с платежами и интеграциями.
+      </p>
+      <p>
+        Ценю чистый код, внятную архитектуру и решения, которые действительно работают. Беру задачи под ключ: проектирую, пишу, тестирую, деплою.
+      </p>
+    </div>
+    <div class="about-card">
+      <h3>// info</h3>
+      <ul>
+        <li><span>Имя</span><span>Александр</span></li>
+        <li><span>Роль</span><span>Fullstack-разработчик</span></li>
+        <li><span>Опыт</span><span>4 года</span></li>
+        <li><span>Формат</span><span>Фриланс / удалённо</span></li>
+        <li><span>Загрузка</span><span style="color: var(--accent);">Открыт к проектам</span></li>
+        <li><span>Языки</span><span>RU / EN</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-head">
+    <span class="section-num">02 //</span>
+    <h2>стек и <span class="accent">навыки</span></h2>
+  </div>
+  <div class="skills-grid">
+    <div class="skill-block">
+      <h3>// Языки</h3>
+      <div class="skill-tags">
+        <span class="skill-tag">JavaScript</span>
+        <span class="skill-tag">TypeScript</span>
+        <span class="skill-tag">Python</span>
+        <span class="skill-tag">Java</span>
+        <span class="skill-tag">Kotlin</span>
+        <span class="skill-tag">C</span>
+        <span class="skill-tag">C++</span>
+        <span class="skill-tag">C#</span>
+        <span class="skill-tag">Go</span>
+        <span class="skill-tag">PHP</span>
+        <span class="skill-tag">HTML</span>
+        <span class="skill-tag">CSS</span>
+      </div>
+    </div>
+    <div class="skill-block">
+      <h3>// Фреймворки</h3>
+      <div class="skill-tags">
+        <span class="skill-tag">React</span>
+        <span class="skill-tag">Node.js</span>
+        <span class="skill-tag">Express</span>
+        <span class="skill-tag">FastAPI</span>
+        <span class="skill-tag">Django</span>
+        <span class="skill-tag">Flask</span>
+        <span class="skill-tag">Spring Boot</span>
+        <span class="skill-tag">.NET</span>
+        <span class="skill-tag">Laravel</span>
+        <span class="skill-tag">Jetpack Compose</span>
+      </div>
+    </div>
+    <div class="skill-block">
+      <h3>// Базы данных</h3>
+      <div class="skill-tags">
+        <span class="skill-tag">PostgreSQL</span>
+        <span class="skill-tag">MySQL</span>
+        <span class="skill-tag">MongoDB</span>
+        <span class="skill-tag">Redis</span>
+        <span class="skill-tag">SQLite</span>
+      </div>
+    </div>
+    <div class="skill-block">
+      <h3>// Инструменты и боты</h3>
+      <div class="skill-tags">
+        <span class="skill-tag">Git</span>
+        <span class="skill-tag">Docker</span>
+        <span class="skill-tag">Linux</span>
+        <span class="skill-tag">CI/CD</span>
+        <span class="skill-tag">aiogram</span>
+        <span class="skill-tag">Telegram Bot API</span>
+        <span class="skill-tag">REST</span>
+        <span class="skill-tag">GraphQL</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="section-head">
+    <span class="section-num">03 //</span>
+    <h2>мои <span class="accent">проекты</span></h2>
+  </div>
+  <div class="projects-grid">
+    <a href="projects-frontend.html" class="project-card">
+      <div class="project-icon">[01] — frontend</div>
+      <h3>Web & SPA</h3>
+      <p>Лендинги, SPA и интерфейсы на React и чистом JS. Адаптивная вёрстка, анимации, оптимизация производительности.</p>
+      <div class="project-count">5 проектов</div>
+    </a>
+    <a href="projects-python.html" class="project-card">
+      <div class="project-icon">[02] — backend</div>
+      <h3>Python API</h3>
+      <p>REST-сервисы, микросервисы и скрипты автоматизации на FastAPI, Django, Flask. Интеграции с внешними API.</p>
+      <div class="project-count">5 проектов</div>
+    </a>
+    <a href="projects-nodejs.html" class="project-card">
+      <div class="project-icon">[03] — backend</div>
+      <h3>Node.js сервисы</h3>
+      <p>Real-time сервисы, WebSocket, API-гейтвеи. Express, Socket.io, интеграции и высоконагруженные бэкенды.</p>
+      <div class="project-count">5 проектов</div>
+    </a>
+    <a href="projects-bots.html" class="project-card">
+      <div class="project-icon">[04] — bots</div>
+      <h3>Telegram-боты</h3>
+      <p>Боты под бизнес: магазины, CRM, платежи, рассылки, модерация чатов. Сложная логика на aiogram.</p>
+      <div class="project-count">6 проектов</div>
+    </a>
+    <a href="projects-cpp.html" class="project-card">
+      <div class="project-icon">[05] — system</div>
+      <h3>C / C++</h3>
+      <p>Системные утилиты, консольные инструменты и высокопроизводительные модули. Работа с памятью и алгоритмами.</p>
+      <div class="project-count">5 проектов</div>
+    </a>
+    <a href="projects-csharp.html" class="project-card">
+      <div class="project-icon">[06] — desktop</div>
+      <h3>C# / .NET</h3>
+      <p>Десктоп-приложения, внутренние инструменты, игры и прототипы. WPF, Avalonia, Unity.</p>
+      <div class="project-count">5 проектов</div>
+    </a>
+    <a href="projects-java.html" class="project-card">
+      <div class="project-icon">[07] — enterprise</div>
+      <h3>Java / Spring</h3>
+      <p>Корпоративные сервисы и REST API на Spring Boot. Надёжные решения для бизнес-логики и интеграций.</p>
+      <div class="project-count">5 проектов</div>
+    </a>
+    <a href="projects-kotlin.html" class="project-card">
+      <div class="project-icon">[08] — mobile</div>
+      <h3>Android / Kotlin</h3>
+      <p>Нативные Android-приложения на Kotlin и Jetpack Compose. Современный Material Design, работа с API.</p>
+      <div class="project-count">5 проектов</div>
+    </a>
+    <a href="projects-php.html" class="project-card">
+      <div class="project-icon">[09] — web</div>
+      <h3>PHP / Laravel</h3>
+      <p>Интернет-магазины, CMS, админ-панели. Laravel, REST, работа с БД и платёжными шлюзами.</p>
+      <div class="project-count">5 проектов</div>
+    </a>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="section-head">
+    <span class="section-num">04 //</span>
+    <h2>путь в <span class="accent">разработке</span></h2>
+  </div>
+  <div class="timeline">
+    <div class="timeline-item">
+      <div class="timeline-year">— 2022</div>
+      <h3>Старт</h3>
+      <p>Первое знакомство с вёрсткой и программированием. HTML, CSS, основы JavaScript. Пет-проекты, лендинги, изучение Git.</p>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-year">— 2023</div>
+      <h3>Бэкенд и боты</h3>
+      <p>Погружение в Python, работа с базами данных, первые Telegram-боты. Начало коммерческих проектов, переход от вёрстки к полноценной разработке.</p>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-year">— 2024</div>
+      <h3>Fullstack</h3>
+      <p>React + Node.js, TypeScript, сложные клиентские проекты. Проектирование архитектуры, деплой, Docker. Первые мобильные приложения на Kotlin.</p>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-year">— 2025</div>
+      <h3>Расширение стека</h3>
+      <p>Java, C/C++, C#, Go, PHP — системное программирование, enterprise-решения, кросс-платформенная разработка. Микросервисы и CI/CD.</p>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-year">— 2026</div>
+      <h3>Фриланс и под ключ</h3>
+      <p>Работа с клиентами по всему миру. Полный цикл: консультация, проектирование, разработка, деплой, сопровождение. Фокус на сложных ботах и автоматизации.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-box">
+    <div class="contact-label">// let's talk</div>
+    <h2>давай сделаем <span class="accent">проект</span></h2>
+    <p>Есть идея, задача или нужно собрать что-то под ключ? Напиши в Telegram — отвечаю быстро, бесплатная первичная консультация.</p>
+    <a href="https://t.me/alexander" class="btn primary" target="_blank" rel="noopener">
+      Написать в Telegram →
+    </a>
+  </div>
+</section>
+
+<footer>
+  <p>© 2026 Alexander — Разработчик. Все права защищены.</p>
+  <p>Реальные проекты. Названия клиентов не указаны по соглашению.</p>
+</footer>
+
+<script>
+  // Меню на мобильных
+  const toggle = document.getElementById('menuToggle');
+  const nav = document.getElementById('navLinks');
+  toggle.addEventListener('click', () => nav.classList.toggle('open'));
+  nav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => nav.classList.remove('open')));
+
+  // Reveal при скролле
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('section').forEach(s => {
+    s.classList.add('reveal');
+    observer.observe(s);
+  });
+</script>
+
+</body>
+</html>

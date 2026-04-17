@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Backend Node.js — Alexander</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;700&family=Manrope:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<nav>
+  <a href="index.html" class="logo">alex<span>.</span>dev</a>
+  <button class="menu-toggle" id="menuToggle" aria-label="Меню">☰</button>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="index.html#about">обо мне</a></li>
+    <li><a href="index.html#skills">стек</a></li>
+    <li><a href="index.html#projects">проекты</a></li>
+    <li><a href="index.html#experience">опыт</a></li>
+    <li><a href="index.html#contact">контакты</a></li>
+  </ul>
+</nav>
+
+<section>
+  <a href="index.html#projects" class="back-link">все категории</a>
+  <div class="section-head">
+    <span class="section-num">03 //</span>
+    <h1>🟢 Backend <span class="accent">Node.js</span></h1>
+  </div>
+  <p class="page-intro">Серверы на Express и Fastify, real-time на Socket.io, бэкенды для SPA и мобильных приложений. Высокая нагрузка, WebSocket, интеграции.</p>
+
+  <div class="project-list">
+    <article class="project-detail">
+      <div class="project-number">[01]</div>
+      <div class="project-main">
+        <div class="project-category">// realtime</div>
+        <h3>Чат-сервис для команд</h3>
+        <p>Real-time мессенджер с каналами, тредами, реакциями и typing-индикаторами. Socket.io, presence, доставка сообщений с подтверждением.</p>
+        <div class="project-tags">
+          <span class="tech-tag">Node.js</span>
+          <span class="tech-tag">Express</span>
+          <span class="tech-tag">Socket.io</span>
+          <span class="tech-tag">MongoDB</span>
+          <span class="tech-tag">Redis</span>
+        </div>
+      </div>
+      <div class="project-meta">
+        <div class="meta-row"><span>Тип</span><span>Real-time</span></div>
+        <div class="meta-row"><span>Год</span><span>2024</span></div>
+        <div class="meta-row"><span>Срок</span><span>10 недель</span></div>
+        <div class="meta-row"><span>Статус</span><span>✓ В проде</span></div>
+      </div>
+    </article>
+    <article class="project-detail">
+      <div class="project-number">[02]</div>
+      <div class="project-main">
+        <div class="project-category">// api-gateway</div>
+        <h3>API-gateway для маркетплейса</h3>
+        <p>Шлюз между фронтендом и 6 микросервисами: авторизация, rate limiting, кэширование, агрегация ответов. ~30k RPS в пике.</p>
+        <div class="project-tags">
+          <span class="tech-tag">Node.js</span>
+          <span class="tech-tag">Fastify</span>
+          <span class="tech-tag">Redis</span>
+          <span class="tech-tag">JWT</span>
+          <span class="tech-tag">Prometheus</span>
+        </div>
+      </div>
+      <div class="project-meta">
+        <div class="meta-row"><span>Тип</span><span>API Gateway</span></div>
+        <div class="meta-row"><span>Год</span><span>2025</span></div>
+        <div class="meta-row"><span>Срок</span><span>7 недель</span></div>
+        <div class="meta-row"><span>Статус</span><span>✓ В проде</span></div>
+      </div>
+    </article>
+    <article class="project-detail">
+      <div class="project-number">[03]</div>
+      <div class="project-main">
+        <div class="project-category">// streaming</div>
+        <h3>Сервис стриминга событий</h3>
+        <p>WebSocket-сервер для биржевых котировок и уведомлений. Тысячи одновременных подключений, переподключение, история сообщений.</p>
+        <div class="project-tags">
+          <span class="tech-tag">Node.js</span>
+          <span class="tech-tag">ws</span>
+          <span class="tech-tag">Redis Pub/Sub</span>
+          <span class="tech-tag">TypeScript</span>
+        </div>
+      </div>
+      <div class="project-meta">
+        <div class="meta-row"><span>Тип</span><span>WebSocket</span></div>
+        <div class="meta-row"><span>Год</span><span>2025</span></div>
+        <div class="meta-row"><span>Срок</span><span>4 недели</span></div>
+        <div class="meta-row"><span>Статус</span><span>✓ В проде</span></div>
+      </div>
+    </article>
+    <article class="project-detail">
+      <div class="project-number">[04]</div>
+      <div class="project-main">
+        <div class="project-category">// backoffice</div>
+        <h3>Бэкенд админ-панели</h3>
+        <p>API для внутренней админки: роли, аудит действий, экспорт данных, интеграция с 1С. Строгая типизация, автогенерация OpenAPI.</p>
+        <div class="project-tags">
+          <span class="tech-tag">Node.js</span>
+          <span class="tech-tag">NestJS</span>
+          <span class="tech-tag">TypeScript</span>
+          <span class="tech-tag">PostgreSQL</span>
+          <span class="tech-tag">Prisma</span>
+        </div>
+      </div>
+      <div class="project-meta">
+        <div class="meta-row"><span>Тип</span><span>Admin API</span></div>
+        <div class="meta-row"><span>Год</span><span>2025</span></div>
+        <div class="meta-row"><span>Срок</span><span>9 недель</span></div>
+        <div class="meta-row"><span>Статус</span><span>✓ В проде</span></div>
+      </div>
+    </article>
+    <article class="project-detail">
+      <div class="project-number">[05]</div>
+      <div class="project-main">
+        <div class="project-category">// integration</div>
+        <h3>Интеграция с платёжными шлюзами</h3>
+        <p>Унифицированный слой для работы с 3 провайдерами (Stripe, ЮKassa, Tinkoff). Обработка вебхуков, возвраты, ретраи, сверка платежей.</p>
+        <div class="project-tags">
+          <span class="tech-tag">Node.js</span>
+          <span class="tech-tag">Express</span>
+          <span class="tech-tag">TypeScript</span>
+          <span class="tech-tag">BullMQ</span>
+        </div>
+      </div>
+      <div class="project-meta">
+        <div class="meta-row"><span>Тип</span><span>Интеграция</span></div>
+        <div class="meta-row"><span>Год</span><span>2025</span></div>
+        <div class="meta-row"><span>Срок</span><span>5 недель</span></div>
+        <div class="meta-row"><span>Статус</span><span>✓ В проде</span></div>
+      </div>
+    </article>
+  </div>
+
+  <div class="page-cta">
+    <h3>нужно что-то похожее?</h3>
+    <p>Разберу задачу, предложу стек и сроки. Работаю под ключ, без посредников.</p>
+    <a href="https://t.me/alexander" class="btn primary" target="_blank" rel="noopener">Написать в Telegram →</a>
+  </div>
+</section>
+
+<footer>
+  <p>© 2026 Alexander — Разработчик. Все права защищены.</p>
+  <p>Реальные проекты. Названия клиентов не указаны по соглашению.</p>
+</footer>
+
+<script>
+  const toggle = document.getElementById('menuToggle');
+  const nav = document.getElementById('navLinks');
+  toggle.addEventListener('click', () => nav.classList.toggle('open'));
+  nav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => nav.classList.remove('open')));
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.project-detail').forEach(s => {
+    s.classList.add('reveal');
+    observer.observe(s);
+  });
+</script>
+
+</body>
+</html>
